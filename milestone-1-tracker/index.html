@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ledger &bull; Personal Income &amp; Expense Tracker</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header class="app-header">
+        <div class="container header-content">
+            <div>
+                <p class="eyebrow">PERSONAL CASHFLOW</p>
+                <h1>Daybook<span class="brand-dot">.</span></h1>
+            </div>
+            <div class="header-actions">
+                <button type="button" id="export-btn" class="btn btn-secondary">
+                    Export CSV
+                </button>
+                <button type="button" id="theme-toggle" class="btn btn-secondary">
+                    Night Mode
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Financial Overview Cards -->
+        <section class="summary-section" aria-label="Financial Summary">
+            <article class="card summary-card">
+                <span class="summary-label">Total Inflow</span>
+                <p id="total-income" class="amount positive">&#8377;0.00</p>
+            </article>
+
+            <article class="card summary-card">
+                <span class="summary-label">Total Outflow</span>
+                <p id="total-expense" class="amount negative">&#8377;0.00</p>
+            </article>
+
+            <article class="card summary-card balance-highlight">
+                <span class="summary-label">Net Balance</span>
+                <p id="net-balance" class="amount">&#8377;0.00</p>
+            </article>
+        </section>
+
+        <div class="workspace-grid">
+            <!-- New Entry Form -->
+            <section class="card form-section" aria-labelledby="form-heading">
+                <h2 id="form-heading">Record an Entry</h2>
+                <p class="section-note">Log any income received or expense paid.</p>
+
+                <form id="transaction-form" novalidate>
+                    <div class="form-group">
+                        <label for="description">Description <span aria-hidden="true">*</span></label>
+                        <input type="text" id="description" name="description"
+                            placeholder="e.g., Stipend, Coffee, Train Ticket" required />
+                        <span class="error-msg" id="description-error" aria-live="polite"></span>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="amount">Amount (&#8377;) <span aria-hidden="true">*</span></label>
+                            <input type="number" id="amount" name="amount" step="0.01" min="0.01" placeholder="0.00"
+                                required />
+                            <span class="error-msg" id="amount-error" aria-live="polite"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="type">Entry Type <span aria-hidden="true">*</span></label>
+                            <select id="type" name="type" required>
+                                <option value="expense">Expense (&minus;)</option>
+                                <option value="income">Income (+)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="category">Category <span aria-hidden="true">*</span></label>
+                            <select id="category" name="category" required>
+                                <option value="">Choose category</option>
+                                <option value="Salary">Salary</option>
+                                <option value="Freelance">Freelance</option>
+                                <option value="Food">Food &amp; Dining</option>
+                                <option value="Transport">Transport</option>
+                                <option value="Utilities">Utilities &amp; Bills</option>
+                                <option value="Entertainment">Entertainment</option>
+                                <option value="Shopping">Shopping</option>
+                                <option value="Other">Other</option>
+                            </select>
+                            <span class="error-msg" id="category-error" aria-live="polite"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="date">Date <span aria-hidden="true">*</span></label>
+                            <input type="date" id="date" name="date" required />
+                            <span class="error-msg" id="date-error" aria-live="polite"></span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block">Save Entry</button>
+                </form>
+            </section>
+
+            <!-- Ledger History -->
+            <section class="card history-section" aria-labelledby="history-heading">
+                <div class="history-header">
+                    <div>
+                        <h2 id="history-heading">Ledger Entries</h2>
+                        <p class="section-note" id="entry-count">0 entries recorded</p>
+                    </div>
+                    <select id="filter-type" aria-label="Filter entries by type">
+                        <option value="all">All Entries</option>
+                        <option value="income">Income Only</option>
+                        <option value="expense">Expenses Only</option>
+                    </select>
+                </div>
+
+                <p id="empty-state" class="empty-state">
+                    Your ledger is clean. Add your first income or expense on the left to start tracking.
+                </p>
+
+                <ul id="transaction-list" class="transaction-list" aria-live="polite"></ul>
+            </section>
+        </div>
+    </main>
+
+    <footer class="app-footer">
+        <div class="container footer-inner">
+            <span>Daybook Cashflow Tracker</span>
+            <span>Built with Semantic HTML5, CSS3 &amp; Vanilla ES6+</span>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
